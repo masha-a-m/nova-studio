@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>NOVA STUDIO — Digital Creative Studio</title>
+    <!-- Tailwind CSS + Google Fonts + Font Awesome Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Smooth custom config & overrides -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefcf7;
+            scroll-behavior: smooth;
+        }
+        /* custom webflow-like smooth hover & transitions */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+        }
+        .nav-blur {
+            backdrop-filter: blur(12px);
+            background: rgba(254, 252, 247, 0.85);
+            transition: all 0.2s ease;
+        }
+        .clip-hero {
+            clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+        }
+        .card-glow {
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .card-glow:hover {
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+            border-color: rgba(0,0,0,0.1);
+        }
+        .marquee-text {
+            white-space: nowrap;
+            animation: scrollMarquee 22s linear infinite;
+        }
+        @keyframes scrollMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .rotate-icon {
+            transition: transform 0.25s ease;
+        }
+        .group:hover .rotate-icon {
+            transform: rotate(15deg) scale(1.08);
+        }
+        ::selection {
+            background: #000000;
+            color: #fefcf7;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-5 nav-blur border-b border-black/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex justify-between items-center">
+            <!-- Logo with mark -->
+            <div class="flex items-center gap-2">
+                <div class="w-9 h-9 bg-black rounded-full flex items-center justify-center text-white font-bold text-xl tracking-tight">✦</div>
+                <span class="text-2xl font-black tracking-tight text-black">NOVA<span class="font-light"> STUDIO</span></span>
+            </div>
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-10 text-base font-medium text-gray-800">
+                <a href="#" class="hover:text-black transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">Work</a>
+                <a href="#" class="hover:text-black transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">Services</a>
+                <a href="#" class="hover:text-black transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">Insights</a>
+                <a href="#" class="hover:text-black transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-black after:transition-all after:duration-300 hover:after:w-full">Studio</a>
+            </div>
+            <div class="hidden md:block">
+                <a href="#" class="bg-black text-white px-6 py-2.5 rounded-full text-sm font-semibold tracking-wide shadow-md hover:bg-gray-900 transition-all hover:shadow-xl">Start a project <i class="fa-solid fa-arrow-right-long ml-2 text-xs"></i></a>
+            </div>
+            <!-- Mobile burger -->
+            <div class="md:hidden cursor-pointer" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars text-2xl text-black"></i>
+            </div>
+        </div>
+        <!-- Mobile responsive menu (hidden by default) -->
+        <div id="mobile-menu" class="md:hidden hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-md border-b border-black/10 shadow-md py-6 px-6 flex flex-col gap-5 text-base font-medium">
+            <a href="#" class="hover:pl-2 transition-all">Work</a>
+            <a href="#" class="hover:pl-2 transition-all">Services</a>
+            <a href="#" class="hover:pl-2 transition-all">Insights</a>
+            <a href="#" class="hover:pl-2 transition-all">Studio</a>
+            <a href="#" class="bg-black text-white text-center py-2 rounded-full mt-2">Contact →</a>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="pt-36 md:pt-44 pb-20 md:pb-28 px-6 md:px-12 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-7 z-10">
+                    <div class="inline-flex items-center gap-2 bg-black/5 backdrop-blur-sm rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide text-black/70 border border-black/5">
+                        <span class="w-2 h-2 bg-black rounded-full"></span> CREATIVE POWERHOUSE
+                    </div>
+                    <h1 class="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[1.1] text-black">
+                        Shape visions.<br> Ignite <span class="italic font-serif bg-gradient-to-r from-gray-800 to-black bg-clip-text text-transparent">culture</span>.
+                    </h1>
+                    <p class="text-gray-600 text-lg md:text-xl max-w-lg leading-relaxed">
+                        We're NOVA — a creative studio blending strategy, design, and motion to build iconic brand worlds.
+                    </p>
+                    <div class="flex flex-wrap gap-5 pt-4">
+                        <a href="#" class="bg-black text-white px-8 py-4 rounded-full font-semibold shadow-md hover:scale-105 transition-transform duration-300 inline-flex items-center gap-2">Explore work <i class="fa-solid fa-arrow-right-long"></i></a>
+                        <a href="#" class="border border-black/20 px-8 py-4 rounded-full font-medium hover:bg-black hover:text-white transition-all duration-300">Book a call</a>
+                    </div>
+                    <div class="flex items-center gap-8 pt-6 text-gray-500 text-sm">
+                        <div class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-black"></i> Award-winning</div>
+                        <div class="flex items-center gap-2"><i class="fa-regular fa-clock text-black"></i> 200+ projects</div>
+                        <div class="flex items-center gap-2"><i class="fa-regular fa-star text-black"></i> Global clients</div>
+                    </div>
+                </div>
+                <div class="relative lg:ml-auto">
+                    <div class="relative w-full h-auto rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&auto=format" alt="creative studio workspace" class="w-full h-full object-cover transform scale-100 transition-transform duration-700 hover:scale-105">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-white/80 backdrop-blur-sm rounded-2xl p-4 shadow-lg border border-black/5 hidden md:flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-black flex items-center justify-center text-white text-xl">✦</div>
+                        <div><div class="font-bold">#1 Design Studio 2025</div><div class="text-xs text-gray-500">Webflow Excellence Award</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- floating badge decor -->
+        <div class="absolute bottom-10 left-10 opacity-30 hidden xl:block"><i class="fa-regular fa-circle-dot text-7xl text-black/10"></i></div>
+    </section>
+
+    <!-- ==================== SCROLLING MARQUEE (brands) ==================== -->
+    <div class="border-y border-black/5 bg-white/40 py-5 overflow-hidden">
+        <div class="flex whitespace-nowrap gap-12 marquee-text">
+            <span class="text-black/60 font-semibold tracking-wide text-sm uppercase mx-6">✦ Nike</span>
+            <span class="text-black/60 font-semibold tracking-wide text-sm uppercase mx-6">✦ Adobe</span>
+            <span class="text-black/60 font-semibold tracking-wide text-sm uppercase mx-6">✦ Google</span>
+            <span class="text-black/60 font-semibold tracking-wide text-sm uppercase mx-6">✦ Spotify</span>
+            <span class="text-black/60 font-semibold tracking-wide text-sm uppercase mx-6">✦ Balenciaga</span>
+            <span class="text-black/60 font-semibold tracking-wide text-sm uppercase mx-6">✦ Figma</span>
+            <span class="text-black/60 font-semibold tracking-wide text-sm uppercase mx-6">✦ Samsung</span>
+            <!-- duplicate for seamless loop -->
+            <span class="text-black/60 font-semibold tracking-wide text-sm uppercase mx-6">✦ Nike</span>
+            <span class="text-black/60 font-semibold tracking-wide text-sm uppercase mx-6">✦ Adobe</span>
+            <span class="text-black/60 font-semibold tracking-wide text-sm uppercase mx-6">✦ Google</span>
+            <span class="text-black/60 font-semibold tracking-wide text-sm uppercase mx-6">✦ Spotify</span>
+            <span class="text-black/60 font-semibold tracking-wide text-sm uppercase mx-6">✦ Balenciaga</span>
+            <span class="text-black/60 font-semibold tracking-wide text-sm uppercase mx-6">✦ Figma</span>
+            <span class="text-black/60 font-semibold tracking-wide text-sm uppercase mx-6">✦ Samsung</span>
+        </div>
+    </div>
+
+    <!-- ==================== SERVICES SECTION (Webflow style cards) ==================== -->
+    <section class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="text-center mb-16 space-y-4">
+            <span class="text-sm uppercase tracking-widest text-black/50 font-semibold">What we craft</span>
+            <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-black">Radical ideas, <br class="hidden md:block">executed with precision.</h2>
+            <div class="w-20 h-1 bg-black/30 mx-auto rounded-full mt-3"></div>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-3xl p-8 border border-black/5 shadow-sm hover-lift card-glow transition-all duration-300 group">
+                <div class="w-14 h-14 rounded-2xl bg-black/5 flex items-center justify-center mb-6 group-hover:bg-black transition-colors duration-300"><i class="fa-regular fa-compass text-2xl group-hover:text-white text-black"></i></div>
+                <h3 class="text-2xl font-bold mb-3">Brand Strategy</h3>
+                <p class="text-gray-500 leading-relaxed">Data-driven identity frameworks, positioning, and narrative design that cuts through noise.</p>
+                <div class="mt-6 flex items-center text-sm font-medium text-black border-t border-black/5 pt-5"><span class="mr-2">Discover</span><i class="fa-solid fa-arrow-right rotate-icon text-xs"></i></div>
+            </div>
+            <!-- Card 2 -->
+            <div class="bg-white rounded-3xl p-8 border border-black/5 shadow-sm hover-lift card-glow transition-all duration-300 group">
+                <div class="w-14 h-14 rounded-2xl bg-black/5 flex items-center justify-center mb-6 group-hover:bg-black transition-colors duration-300"><i class="fa-regular fa-gem text-2xl group-hover:text-white text-black"></i></div>
+                <h3 class="text-2xl font-bold mb-3">Digital Experiences</h3>
+                <p class="text-gray-500 leading-relaxed">Immersive websites, Webflow development, and interactive ecosystems that convert.</p>
+                <div class="mt-6 flex items-center text-sm font-medium text-black border-t border-black/5 pt-5"><span class="mr-2">Explore</span><i class="fa-solid fa-arrow-right rotate-icon text-xs"></i></div>
+            </div>
+            <!-- Card 3 -->
+            <div class="bg-white rounded-3xl p-8 border border-black/5 shadow-sm hover-lift card-glow transition-all duration-300 group">
+                <div class="w-14 h-14 rounded-2xl bg-black/5 flex items-center justify-center mb-6 group-hover:bg-black transition-colors duration-300"><i class="fa-regular fa-clapperboard text-2xl group-hover:text-white text-black"></i></div>
+                <h3 class="text-2xl font-bold mb-3">Motion & Film</h3>
+                <p class="text-gray-500 leading-relaxed">Cinematic storytelling, 3D motion design, and visual poetry to elevate any campaign.</p>
+                <div class="mt-6 flex items-center text-sm font-medium text-black border-t border-black/5 pt-5"><span class="mr-2">Watch</span><i class="fa-solid fa-arrow-right rotate-icon text-xs"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SHOWCASE / PROJECT GRID (Webflow gallery style) ==================== -->
+    <section class="px-6 md:px-12 max-w-7xl mx-auto pb-20">
+        <div class="flex justify-between items-end flex-wrap gap-4 mb-12">
+            <div><span class="text-sm uppercase tracking-widest font-semibold text-black/50">Selected works</span>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight mt-1">Latest manifestations</h2></div>
+            <a href="#" class="border border-black/20 rounded-full px-6 py-2.5 text-sm font-medium hover:bg-black hover:text-white transition-all">View all projects <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="group relative overflow-hidden rounded-2xl cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=600&auto=format" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-105" alt="project">
+                <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-all flex items-end p-5">
+                    <div class="text-white font-bold text-xl">AETHER — Brand film</div>
+                </div>
+            </div>
+            <div class="group relative overflow-hidden rounded-2xl cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=600&auto=format" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-105" alt="project">
+                <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-all flex items-end p-5">
+                    <div class="text-white font-bold text-xl">KINETIC — Webflow Platform</div>
+                </div>
+            </div>
+            <div class="group relative overflow-hidden rounded-2xl cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&auto=format" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-105" alt="project">
+                <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-all flex items-end p-5">
+                    <div class="text-white font-bold text-xl">CELESTE — Visual Identity</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS / SOCIAL PROOF ==================== -->
+    <section class="bg-[#F3F0EA] py-24 px-6 md:px-12 mt-16">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12"><span class="text-black/60 uppercase tracking-wider text-sm">Kind words</span>
+            <h2 class="text-3xl md:text-5xl font-bold mt-3">Trusted by creators & brands</h2></div>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="bg-white p-8 rounded-3xl shadow-md">
+                    <i class="fa-solid fa-quote-left text-3xl text-black/30 mb-5"></i>
+                    <p class="text-gray-700 text-lg leading-relaxed">“NOVA redefined our digital presence completely. Their attention to motion and brand narrative felt like working with true artists. 10/10.”</p>
+                    <div class="flex items-center gap-4 mt-8">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden"><img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-full h-full object-cover" alt="avatar"></div>
+                        <div><div class="font-bold">Sophia Chen</div><div class="text-sm text-gray-500">CMO, LUMINA</div></div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-md">
+                    <i class="fa-solid fa-quote-left text-3xl text-black/30 mb-5"></i>
+                    <p class="text-gray-700 text-lg leading-relaxed">“Working with NOVA Studio felt like a true creative partnership. They delivered a Webflow site that not only looks incredible but boosted conversion by 40%.”</p>
+                    <div class="flex items-center gap-4 mt-8">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden"><img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-full h-full object-cover" alt="avatar"></div>
+                        <div><div class="font-bold">Marcus Velez</div><div class="text-sm text-gray-500">Founder, ORBIT</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CALL TO ACTION SECTION (Webflow like big CTA) ==================== -->
+    <section class="py-28 px-6 md:px-12 max-w-7xl mx-auto text-center">
+        <div class="relative bg-black text-white rounded-[3rem] py-20 px-6 overflow-hidden shadow-2xl">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+            <div class="relative z-10 max-w-3xl mx-auto space-y-6">
+                <span class="inline-block px-4 py-1.5 bg-white/10 rounded-full text-xs uppercase tracking-wider">Let's create something iconic</span>
+                <h2 class="text-4xl md:text-6xl font-bold tracking-tight">Ready to elevate your brand?</h2>
+                <p class="text-gray-300 text-lg md:text-xl">Join the league of visionary partners who trust NOVA for bold creative direction.</p>
+                <div class="flex flex-wrap gap-4 justify-center pt-6">
+                    <a href="#" class="bg-white text-black px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-all shadow-lg inline-flex items-center gap-2">Start a project <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#" class="border border-white/40 px-8 py-4 rounded-full font-medium hover:bg-white/10 transition-all">Schedule intro call</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER (Modern, minimal) ==================== -->
+    <footer class="bg-white border-t border-black/5 pt-20 pb-10 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-10 pb-16">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-5">
+                        <div class="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white">✦</div>
+                        <span class="text-xl font-black">NOVA STUDIO</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Where vision meets velocity — creative studio shaping the next generation of culture.</p>
+                    <div class="flex gap-4 mt-6 text-gray-700">
+                        <i class="fa-brands fa-instagram hover:text-black cursor-pointer transition"></i>
+                        <i class="fa-brands fa-x-twitter hover:text-black cursor-pointer transition"></i>
+                        <i class="fa-brands fa-linkedin-in hover:text-black cursor-pointer transition"></i>
+                        <i class="fa-regular fa-envelope hover:text-black cursor-pointer transition"></i>
+                    </div>
+                </div>
+                <div><h4 class="font-bold uppercase text-xs tracking-wider text-gray-400 mb-4">Explore</h4><ul class="space-y-3 text-gray-600"><li><a href="#" class="hover:text-black transition">Work</a></li><li><a href="#" class="hover:text-black transition">Services</a></li><li><a href="#" class="hover:text-black transition">Journal</a></li><li><a href="#" class="hover:text-black transition">Careers</a></li></ul></div>
+                <div><h4 class="font-bold uppercase text-xs tracking-wider text-gray-400 mb-4">Studio</h4><ul class="space-y-3 text-gray-600"><li><a href="#" class="hover:text-black transition">About</a></li><li><a href="#" class="hover:text-black transition">Contact</a></li><li><a href="#" class="hover:text-black transition">Press</a></li><li><a href="#" class="hover:text-black transition">Sustainability</a></li></ul></div>
+                <div><h4 class="font-bold uppercase text-xs tracking-wider text-gray-400 mb-4">Connect</h4><ul class="space-y-3 text-gray-600"><li>hello@novastudio.com</li><li>+1 (212) 780 2310</li><li>Brooklyn, NY</li><li class="pt-2"><span class="bg-black/5 px-3 py-1 rounded-full text-xs">Clients access →</span></li></ul></div>
+            </div>
+            <div class="pt-8 border-t border-black/5 flex flex-col md:flex-row justify-between text-xs text-gray-400">
+                <p>© 2025 NOVA STUDIO — All rights reserved.</p>
+                <div class="flex gap-6 mt-3 md:mt-0"><a href="#" class="hover:text-black">Privacy</a><a href="#" class="hover:text-black">Terms</a><a href="#" class="hover:text-black">Cookies</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Simple JavaScript: Mobile menu toggle + scroll nav effect -->
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if(menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Navbar background change on scroll (like Webflow scroll behaviour)
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-sm', 'border-b-black/10');
+                nav.style.background = 'rgba(254, 252, 247, 0.95)';
+            } else {
+                nav.classList.remove('shadow-sm');
+                nav.style.background = 'rgba(254, 252, 247, 0.85)';
+            }
+        });
+
+        // Simple smooth anchor simulation (optional)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if(href !== "#" && href !== "" && href !== "#!" && href !== "#0") {
+                    const target = document.querySelector(href);
+                    if(target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
